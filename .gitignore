@@ -1,0 +1,11 @@
+# Fichiers compilés
+*.o
+jeu_de_la_vie
+jeu_de_la_vie.exe
+
+# Sorties générées
+*_out/
+
+# Fichiers temporaires
+*~
+*.swp
