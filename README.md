@@ -70,4 +70,4 @@ Les fichiers d'exemple se trouvent dans `exemples/`.
 - `2` : obstacle vivant.
 - `3` : obstacle mort.
 
-La police DejaVu fournie dans `assets/` conserve sa licence dans `assets/DejaVu-LICENSE.txt`.
+La police DejaVu fournie dans `assets/` conserve sa licence dans `assets/DejaVu-LICENSE.txt`. 
