@@ -1,41 +1,73 @@
-# Game of Life (C++ / SFML)
+# Jeu de la Vie — C++ / SFML
 
-## Compilation
+Projet réalisé dans le cadre de ma formation au CESI. Il reprend le Jeu de la Vie de Conway en C++, avec une interface graphique et une vue orbitale en cubes.
 
-MSYS2 (terminal UCRT64) :
+## Fonctionnalités
 
-    pacman -S mingw-w64-ucrt-x86_64-sfml
-    g++ -std=c++17 -Isrc src/*.cpp -o jeu_de_la_vie -lsfml-graphics -lsfml-window -lsfml-system
+- Création manuelle ou aléatoire d'une grille.
+- Simulation automatique ou pas à pas.
+- Motifs prédéfinis et obstacles.
+- Interface graphique avec SFML.
+- Topologie bornée ou torique.
+- Vue 2D et vue orbitale en cubes.
+- Tests de la simulation.
 
-Linux / WSL :
+La vue en cubes est une représentation visuelle : la simulation reste un automate 2D sur le plan XY.
 
-    sudo apt-get install build-essential libsfml-dev
-    make
+## Compilation sous Linux Mint ou Ubuntu
 
-Sans SFML (console et tests uniquement) :
+Installer les dépendances :
 
-    make console
+```bash
+sudo apt-get install build-essential libsfml-dev
+```
 
-Le programme se lance depuis le dossier du projet (le dossier assets/ contient la police de l'interface).
+Compiler l'interface graphique :
+
+```bash
+make
+```
+
+Compiler la version console :
+
+```bash
+make console
+```
 
 ## Utilisation
 
-    ./jeu_de_la_vie exemples/planeur.txt                 mode console, sorties dans planeur_out
-    ./jeu_de_la_vie exemples/planeur.txt --gui           interface graphique
-    ./jeu_de_la_vie exemples/planeur.txt --3d            interface graphique, demarre en vue caméra orbitale
-    ./jeu_de_la_vie exemples/planeur.txt --gui --torus   grille torique
-    ./jeu_de_la_vie --test                               tests unitaires
+Depuis le dossier du projet :
 
-## Interface graphique
+```bash
+./jeu_de_la_vie exemples/planeur.txt
+./jeu_de_la_vie exemples/planeur.txt --gui
+./jeu_de_la_vie exemples/planeur.txt --3d
+./jeu_de_la_vie exemples/planeur.txt --gui --torus
+./jeu_de_la_vie --test
+```
 
-Souris : clic gauche active une cellule, clic droit l'efface, maintenir pour dessiner.
-Avec un motif selectionne dans le panneau, le clic gauche le place sur la grille.
+La commande `make console` construit la version sans interface graphique.
 
-Clavier : Espace lecture/pause, N pas a pas, Retour arriere reinitialisation, E vider, H aleatoire,
-V vue 2D/caméra orbitale, X lignes de grille, Echap outil cellule.
-Motifs au curseur : B bloc, C clignotant, P planeur, U pulsar, L vaisseau, R pentomino, G canon.
+## Commandes de l'interface
 
-Vue 3D volumétrique : les cellules vivantes et les obstacles sont affichés sous forme de petits cubes avec une face supérieure et des faces latérales ombrées. Le moteur du Jeu de la vie reste un automate 2D sur le plan XY : la hauteur des cubes est un effet de représentation, elle ne crée pas une troisième dimension de simulation. Maintenir le clic milieu et déplacer la souris pour tourner autour du plateau (rotation horizontale complète et inclinaison au-dessus / en dessous). Molette pour zoomer. Les flèches gauche/droite tournent horizontalement ; haut/bas changent l’inclinaison.
+- Clic gauche : activer une cellule ou placer un motif.
+- Clic droit : effacer une cellule.
+- Espace : lecture ou pause.
+- N : avancer d'un pas.
+- Retour arrière : réinitialiser.
+- E : vider la grille.
+- H : grille aléatoire.
+- V : basculer entre les vues 2D et orbitale.
+- Molette : zoomer.
+- Clic milieu maintenu et déplacement : tourner autour du plateau.
 
-Sauver / Charger : fichier sauvegarde.txt (meme format que les fichiers d'entree).
-Format : 0 mort, 1 vivant, 2 obstacle vivant, 3 obstacle mort.
+## Format des grilles
+
+Les fichiers d'exemple se trouvent dans `exemples/`.
+
+- `0` : cellule morte.
+- `1` : cellule vivante.
+- `2` : obstacle vivant.
+- `3` : obstacle mort.
+
+La police DejaVu fournie dans `assets/` conserve sa licence dans `assets/DejaVu-LICENSE.txt`.
